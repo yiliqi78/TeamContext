@@ -1,0 +1,153 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  html,
+  body,
+  #root {
+    height: 100%;
+  }
+
+  body {
+    @apply bg-neutral-50 text-neutral-900 antialiased;
+    font-feature-settings: 'cv11', 'ss01';
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  *:focus-visible {
+    @apply outline-none ring-2 ring-brand-500 ring-offset-2 ring-offset-white;
+  }
+
+  /* Scrollbar 优雅一些 */
+  ::-webkit-scrollbar {
+    width: 8px;
+    height: 8px;
+  }
+  ::-webkit-scrollbar-track {
+    background: transparent;
+  }
+  ::-webkit-scrollbar-thumb {
+    background: rgb(203 213 225 / 0.5);
+    border-radius: 4px;
+  }
+  ::-webkit-scrollbar-thumb:hover {
+    background: rgb(148 163 184 / 0.7);
+  }
+}
+
+@layer components {
+  /* ===== 按钮 ===== */
+  .btn {
+    @apply inline-flex items-center justify-center gap-1.5 rounded-md px-3 py-1.5 text-sm font-medium transition-all duration-150 disabled:cursor-not-allowed disabled:opacity-50;
+  }
+  .btn-primary {
+    @apply bg-neutral-900 text-white shadow-card hover:bg-neutral-800 hover:shadow-card-hover;
+  }
+  .btn-brand {
+    @apply bg-brand-500 text-white shadow-card hover:bg-brand-600 hover:shadow-card-hover;
+  }
+  .btn-ghost {
+    @apply text-neutral-600 hover:bg-neutral-100 hover:text-neutral-900;
+  }
+  .btn-outline {
+    @apply border border-neutral-200 bg-white text-neutral-700 hover:border-neutral-300 hover:bg-neutral-50;
+  }
+  .btn-sm {
+    @apply px-2.5 py-1 text-xs;
+  }
+  .btn-lg {
+    @apply px-4 py-2 text-base;
+  }
+
+  /* ===== 输入框 ===== */
+  .input {
+    @apply block w-full rounded-md border border-neutral-200 bg-white px-3 py-2 text-sm text-neutral-900 placeholder:text-neutral-400 transition-all duration-150 focus:border-brand-400 focus:outline-none focus:ring-2 focus:ring-brand-100;
+  }
+  .input-sm {
+    @apply px-2.5 py-1.5 text-xs;
+  }
+  .input-lg {
+    @apply px-4 py-2.5 text-base;
+  }
+
+  /* ===== 卡片 ===== */
+  .card {
+    @apply rounded-lg border border-neutral-200 bg-white shadow-card;
+  }
+  .card-interactive {
+    @apply card transition-all duration-150 hover:border-neutral-300 hover:shadow-card-hover;
+  }
+
+  /* ===== 徽章(类型标签)===== */
+  .badge {
+    @apply inline-flex items-center gap-1 rounded-md px-2 py-0.5 text-2xs font-medium;
+  }
+  .badge-brand {
+    @apply bg-brand-50 text-brand-700;
+  }
+  .badge-neutral {
+    @apply bg-neutral-100 text-neutral-700;
+  }
+  .badge-success {
+    @apply bg-emerald-50 text-emerald-700;
+  }
+  .badge-warning {
+    @apply bg-amber-50 text-amber-700;
+  }
+  .badge-danger {
+    @apply bg-rose-50 text-rose-700;
+  }
+  .badge-purple {
+    @apply bg-purple-50 text-purple-700;
+  }
+  .badge-pink {
+    @apply bg-pink-50 text-pink-700;
+  }
+
+  /* ===== Tag(context type 标签,比 badge 更突出)===== */
+  .tag {
+    @apply inline-flex items-center gap-1 rounded-full px-2 py-0.5 text-2xs font-semibold;
+  }
+
+  /* ===== 分隔符 ===== */
+  .divider {
+    @apply border-t border-neutral-150;
+  }
+
+  /* ===== Status dot ===== */
+  .dot {
+    @apply inline-block h-1.5 w-1.5 rounded-full;
+  }
+  .dot-active {
+    @apply bg-emerald-500;
+  }
+  .dot-delivered {
+    @apply bg-brand-500;
+  }
+  .dot-archived {
+    @apply bg-neutral-300;
+  }
+}
+
+@layer utilities {
+  /* 去掉 input[type=date] 的 webkit 日历图标的多余空间 */
+  input[type='date']::-webkit-calendar-picker-indicator {
+    @apply cursor-pointer opacity-60;
+  }
+
+  /* 文本多行截断(tailwindcss 的 line-clamp 很好用但防止运行时缺插件) */
+  .line-clamp-2 {
+    display: -webkit-box;
+    -webkit-line-clamp: 2;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+  }
+  .line-clamp-3 {
+    display: -webkit-box;
+    -webkit-line-clamp: 3;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+  }
+}
